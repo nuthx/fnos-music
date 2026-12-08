@@ -174,6 +174,140 @@ def probe(path):
         return empty_info()
 
 
+# 下载转码：app 自己算好输出路径，mediasrv 只负责把源文件转成目标格式。
+# 任务按 output 路径索引，query 用 percent 表示进度（100 即完成）。
+DOWNLOAD_TASKS = {}
+_DOWNLOAD_LOCK = threading.Lock()
+
+
+def _download_output(req):
+    return os.path.abspath(req.get("output") or "")
+
+
+def _download_codec_args(output):
+    ext = os.path.splitext(output)[1].lower()
+    if ext == ".mp3":
+        return ["-c:a", "libmp3lame", "-b:a", "320k"]
+    if ext in (".m4a", ".aac"):
+        return ["-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart"]
+    if ext == ".wav":
+        return ["-c:a", "pcm_s16le"]
+    if ext == ".ogg":
+        return ["-c:a", "libvorbis", "-q:a", "6"]
+    if ext == ".opus":
+        return ["-c:a", "libopus", "-b:a", "192k"]
+    return ["-c:a", "flac"]
+
+
+def _download_ffmpeg_args(req):
+    src = req.get("file") or ""
+    out = req.get("output") or ""
+    start = _safe_float(req.get("startTimestamp"), 0.0)
+    end = _safe_float(req.get("endTimestamp"), -1.0)
+    args = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
+    if start > 0:
+        args += ["-ss", f"{start:.3f}"]
+    args += ["-i", src]
+    if end > start >= 0:
+        args += ["-t", f"{end - start:.3f}"]
+    args += ["-map", "0:a:0", "-vn", "-map_metadata", "0"]
+    args += _download_codec_args(out)
+    args += [out]
+    return args
+
+
+def _run_download_transcode(key, req):
+    out = req.get("output") or ""
+    try:
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with _DOWNLOAD_LOCK:
+            task = DOWNLOAD_TASKS.get(key)
+            if not task or task.get("canceled"):
+                return
+            proc = subprocess.Popen(
+                _download_ffmpeg_args(req),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
+            task["proc"] = proc
+        _, err = proc.communicate()
+        with _DOWNLOAD_LOCK:
+            task = DOWNLOAD_TASKS.get(key)
+            if not task:
+                return
+            if task.get("canceled"):
+                task["status"] = "canceled"
+            elif proc.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 0:
+                task["status"] = "ready"
+                task["percent"] = 100
+            else:
+                task["status"] = "failed"
+                task["errmsg"] = (err or b"").decode("utf-8", "replace")[-500:]
+                with contextlib.suppress(OSError):
+                    if os.path.exists(out):
+                        os.remove(out)
+    except Exception as exc:
+        with _DOWNLOAD_LOCK:
+            task = DOWNLOAD_TASKS.get(key)
+            if task:
+                task["status"] = "failed"
+                task["errmsg"] = str(exc)
+
+
+def start_download_transcode(req):
+    key = _download_output(req)
+    src = req.get("file") or ""
+    out = req.get("output") or ""
+    if not key or not src:
+        return False
+    try:
+        fresh = (
+            os.path.exists(out)
+            and os.path.getsize(out) > 0
+            and os.path.getmtime(out) >= os.path.getmtime(src)
+        )
+    except OSError:
+        fresh = False
+    with _DOWNLOAD_LOCK:
+        task = DOWNLOAD_TASKS.get(key)
+        if task and task.get("status") == "transcoding":
+            return True
+        if fresh:
+            DOWNLOAD_TASKS[key] = {"status": "ready", "percent": 100, "proc": None}
+            return True
+        DOWNLOAD_TASKS[key] = {"status": "transcoding", "percent": 0, "proc": None}
+    threading.Thread(target=_run_download_transcode, args=(key, req), daemon=True).start()
+    return True
+
+
+def query_download_transcode(req):
+    key = _download_output(req)
+    out = req.get("output") or ""
+    with _DOWNLOAD_LOCK:
+        task = DOWNLOAD_TASKS.get(key)
+        if task:
+            return task.get("status", "transcoding"), _safe_int(task.get("percent"), 0), task.get("errmsg", "")
+    if out and os.path.exists(out) and os.path.getsize(out) > 0:
+        return "ready", 100, ""
+    return "missing", 0, ""
+
+
+def cancel_download_transcode(req):
+    key = _download_output(req)
+    out = req.get("output") or ""
+    with _DOWNLOAD_LOCK:
+        task = DOWNLOAD_TASKS.pop(key, None)
+        proc = task.get("proc") if task else None
+        if task:
+            task["canceled"] = True
+    if proc and proc.poll() is None:
+        with contextlib.suppress(Exception):
+            proc.terminate()
+    with contextlib.suppress(OSError):
+        if out and os.path.exists(out):
+            os.remove(out)
+
+
 def _transcode_key(req, st):
     raw = "|".join(str(req.get(k, "")) for k in (
         "file", "audioIndex", "audioEncoder", "channels", "bitrate",
@@ -469,7 +603,37 @@ class Handler(http.server.BaseHTTPRequestHandler):
             payload = {"reqid": req_id, "result": "succ", "errno": 0, "errmsg": ""}
             # 稍等再删，避免前端刚退出时还有收尾的 segment 请求
             schedule_drop_play_link(req.get("playLink"), delay=30)
+        elif name == "media.addTranscodingMusic":
+            ok = start_download_transcode(req)
+            payload = {
+                "reqid": req_id,
+                "result": "succ" if ok else "fail",
+                "errno": 0 if ok else 8192,
+                "errmsg": "" if ok else "invalid transcode params",
+            }
+        elif name == "media.queryTranscodingMusic":
+            status, percent, errmsg = query_download_transcode(req)
+            if status in ("missing", "failed", "canceled"):
+                payload = {
+                    "reqid": req_id,
+                    "result": "fail",
+                    "errno": 8192,
+                    "errmsg": errmsg or ("transcode task not found" if status == "missing" else status),
+                    "percent": 0,
+                }
+            else:
+                payload = {
+                    "reqid": req_id,
+                    "result": "succ",
+                    "errno": 0,
+                    "errmsg": errmsg,
+                    "percent": percent,
+                }
+        elif name == "media.cancelTranscodingMusic":
+            cancel_download_transcode(req)
+            payload = {"reqid": req_id, "result": "succ", "errno": 0, "errmsg": ""}
         else:
+            print("UNKNOWN_REQ", name, json.dumps(req)[:2000], flush=True)
             payload = {"reqid": req_id, "result": "succ", "errno": 0, "errmsg": ""}
 
         self._send(200, json.dumps(payload).encode())

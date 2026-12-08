@@ -30,14 +30,20 @@
 | rpcbroker | `/run/trim_app_cgi/rpcbroker` | `rpcbroker.py` | `com.trim.rpcbroker.apply` |
 | usersrv / filestor / sysinfo / imagesrv / network / extdev | `/run/trim_app_cgi/{...}`、`/run/trim_srv.socket` | `trimsrv.py` | `getUserId`、`getAppAuthorizedDir`、`trimAccessStat`、`image.resize` |
 | open gateway | `/var/run/trim_open_gateway_apiscope.socket` | `opengateway.py` | `trim.file.getSharedAccessibleFolders` |
-| mediasrv | `/var/run/mediasrv.socket` | `mediasrv.py` | `media.version`、`audioInfo`、`getMusicPlayLink`、`record`、`quit` |
+| mediasrv | `/var/run/mediasrv.socket` | `mediasrv.py` | `media.version`、`audioInfo`、`getMusicPlayLink`、`record`、`quit`、`add/query/cancelTranscodingMusic` |
 | accountsrv / connectsrv | `/var/run/trim.accountsrv.sock`、`/var/run/trim-connect.sock` | `accountsrv.py` | `/rpc/get-account-status`、`/api/v1/fn/status` |
 | mDNS | D-Bus | 不可用 | 日志周期性报 `invalid gateway HTTP port: 0` |
 | appcenter PostgreSQL | unix socket / `127.0.0.1:11542` | 无桩 | 运行中未观察到调用 |
 
-`infra.trim-rpc.disabled` 在当前版本无效。图片服务里只有 `image.resize` 被用到，`scale` / `cropping` / `apply.watermark` / `filesystem.thumbnail` 都没有。`libzmq` 运行期会警告 `compiled with 4.3.6, runtime 4.3.4`，Subscriber socket 建不起来，不影响现有功能。
+`infra.trim-rpc.disabled` 在当前版本无效。图片服务里只有 `image.resize` 被用到，`scale` / `cropping` / `apply.watermark` / `filesystem.thumbnail` 都没有。
 
-桩对没实现的请求是**静默放过**：`trimsrv.py` 统一回 `{}`（`trimAccessStat` 就属于这种），`mediasrv.py` 对未知 `req` 回 `succ` 空包。新依赖不会报错，只会功能不生效，加桩时要自己补 `PAYLOADS` 或 handler。
+`libzmq` 的问题在 `pebbe/zmq4` 的 init：运行时 `zmq_version()` 必须和编译期头文件版本 4.3.6 三个数字完全一致，否则 Subscriber socket 建不起来（`[Subscriber]Not initialized!` 后跟 `Add directory (...) watching failed, result:-2`）。二进制导入的 zmq 符号在 4.3.4 中都存在，版本不匹配只是绑定层的断言；本项目不使用 `LD_PRELOAD` 覆盖版本。
+
+即使绕过版本校验，容器内也没有 `/run/trim_message`，也没有文件监控服务进程：`Add directory (...) watching failed, result:4`（`4` 是 `RecvCommandReply` 收不到回复的返回码，说明命令发出去了但没有服务端响应）。所以目录监听在 Docker 下不可用：新增/删除文件不会自动发现，要手动重新扫描。扫描、播放等主流程不受影响。
+
+桩对没实现的请求是**静默放过**：`trimsrv.py` 统一回 `{}`（`trimAccessStat` 就属于这种），`mediasrv.py` 对未知 `req` 回 `succ` 空包并打印 `UNKNOWN_REQ`。新依赖不会报错，只会功能不生效，加桩时要自己补 `PAYLOADS` 或 handler。
+
+`mediasrv.py` 实现 `media.version`、`media.getMusicPlayLink`、`media.audioInfo`、`media.quit`、`media.record`，以及下载转码的 `media.addTranscodingMusic`、`media.queryTranscodingMusic`、`media.cancelTranscodingMusic`。下载转码请求只带 `file`、`startTimestamp`、`endTimestamp`、`output`，输出格式由 app 按音质算好扩展名（high→`.flac`、standard→`.mp3`，其它默认 `.flac`）；桩后台跑 ffmpeg，query 用 `percent` 返回进度，100 时 app 认为 ready。
 
 `/sys/info` 的 `100001` 是通用兜底错误码，不是“接口不可用”：`SysInfoController.Get` → `sysInfoService.Get` 先调 `accountsrv.GetStatus`（`/rpc/get-account-status`），再调 `connectsrv.GetStatus`（`/api/v1/fn/status`）；任一失败会把原始 error 直接上抛，`controller.fail` 只识别少数业务错误类型，其余落到 `constant.Unknown`（code `100001` / `unknown error`，前端显示“操作失败，请稍后重试”）。`accountsrv.py` 按真实飞牛 OS 未登录状态复刻了两个响应：
 
@@ -96,6 +102,8 @@ Docker 里 `$TRIM_PKGMETA` 是 `/data/meta`。
 
 关键表：`user` / `user_token` / `shared_library` / `audio_file` / `track` / `album` / `artist` / `playlist` / `playlist_track` / `favorite_track` / `play_history` / `lyric`。`shared_library.path` 是音乐库根目录，带 `UNIQUE`，改音乐库位置就是改这里。
 
+`track/metadata` 保存（`musicService.UpdateTrackMetadata`）只更新 SQLite 和 bleve 索引，不写回音频文件的 ID3/Vorbis 标签。
+
 ## 配置
 
 配置键来自二进制里的 viper 定义，但**配置文件完全不生效**，只能走环境变量；映射规则是下划线转点，所以带连字符的键设不进去。
@@ -138,6 +146,8 @@ app.{appdata-path,enable-dev-apis}
 缓存全在 app 侧（`filestore.CoverIDToThumbFSPath`）：
 
 - `size` 为 0 或 2000 时直接返回原图，不生成缩略图；其它尺寸用 `<原图>_w<size>.jpg`。
+- 只对固定档位 `120 / 160 / 200 / 400 / 600 / 800 / 1024 / 1600 / 2000` 生成缩略图；其它值（如 512）直接返回原图，不生成也不缓存。
+- 不放大：请求尺寸大于原图短边时直接返回原图，不写 `_w<size>.jpg`。例如 640×564 的封面请求 600 返回原图，请求 400 才生成缩略图。
 - 先 `PathExists`，命中直接返回；未命中走 `singleflight`，同一张图并发只生成一次。
 - 生成链路 `generateCoverThumb` → `imagesrv.GenJpegThumbnail`（`CreateTemp` → RPC → `inspectImage` → `rename`），失败回退原图。
 - 桩只在缓存未命中时被调用。
@@ -166,6 +176,8 @@ POST /api/v1/media
 ```
 
 ffmpeg 关键参数：`-map 0:<audioIndex> -c:a flac -strict -2 -f hls -hls_time 2 -hls_playlist_type vod -hls_segment_type fmp4`。`media.quit` 后 30 秒删除缓存，后台 janitor 每 10 分钟清一次闲置超过 2 小时的缓存（HLS 请求会刷新目录 mtime）。
+
+下载转码复用同一套 ffmpeg：`addTranscodingMusic` 按 `output` 扩展名选择编码器（`.flac`→FLAC、`.mp3`→320k MP3、`.m4a/.aac`→AAC、`.wav`→PCM、`.ogg`→Vorbis、`.opus`→Opus），`startTimestamp` / `endTimestamp` 单位是秒；`queryTranscodingMusic` 返回 `percent`，100 即完成；`cancelTranscodingMusic` 终止进程并删除输出。实测 high 下载 30 MB FLAC、standard 下载 8.8 MB MP3，ffprobe 时长 221 秒，delete 后文件和会话都被清理。
 
 ## 云刮削
 
