@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>请使用用户名密码登录 - 飞牛音乐</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #1b1c1f; color: #e8e8ea;
+    font: 14px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: 520px; max-width: calc(100vw - 32px);
+    background: #232428; border: 1px solid #33353a; border-radius: 14px;
+    padding: 22px 22px 18px;
+  }
+  h1 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+  .hint { margin: 0 0 6px; color: #9a9ca3; font-size: 12px; }
+  b { color: #c9cbd1; font-weight: 500; }
+  .actions { margin-top: 12px; display: flex; justify-content: flex-end; gap: 10px; }
+  button {
+    height: 36px; padding: 0 18px; border-radius: 18px; border: 1px solid #3a3c42;
+    background: #2b2d32; color: #e8e8ea; font-size: 13px; cursor: pointer;
+  }
+  button.primary { background: #e8455f; border-color: #e8455f; color: #fff; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>无法使用 NAS 账号登录</h1>
+  <p class="hint">当前是独立的 Docker 部署，没有连接飞牛 NAS 的账号服务。</p>
+  <p class="hint">请返回音乐页面，使用部署时设置的<b>用户名和密码</b>登录。</p>
+  <div class="actions">
+    <button id="back" class="primary">返回登录页</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var btn = document.getElementById('back');
+    var isPopup = !!(window.opener && !window.opener.closed);
+    if (isPopup) {
+      btn.textContent = '关闭窗口';
+    } else {
+      document.title = '请返回音乐页面登录 - 飞牛音乐';
+    }
+    btn.addEventListener('click', function () {
+      if (isPopup) {
+        try { window.opener.focus(); } catch (error) {}
+        window.close();
+        // 少数浏览器不允许脚本关闭非脚本打开的窗口，兜底跳转到登录页
+        setTimeout(function () { window.location.replace('/music/login'); }, 400);
+      } else {
+        window.location.replace('/music/login');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

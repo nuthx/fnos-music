@@ -1,0 +1,31 @@
+{
+  "brand": {
+    "connect": "FN Connect",
+    "embellishment": {
+      "bottom": "TRACKS // ALBUMS // ARTISTS",
+      "top": "PERSONAL MUSIC ARCHIVE"
+    },
+    "id": "FN ID",
+    "links": {
+      "appDownload": "https://fnnas.com/download?key=music",
+      "forum": "https://club.fnnas.com/",
+      "officialWebsite": "https://www.fnnas.com/"
+    },
+    "music": "飞牛音乐",
+    "name": "飞牛"
+  },
+  "product": {
+    "aboutMusic": {
+      "downloadApp": "下载 App",
+      "forum": "官方论坛",
+      "mobileAppTitle": "扫描二维码",
+      "officialWebsite": "{brand}官网",
+      "openForum": "前往论坛",
+      "openWebsite": "前往官网",
+      "qrAlt": "{brand} App 下载二维码",
+      "scanToDownload": "扫码下载",
+      "title": "关于{brand}"
+    },
+    "appName": "飞牛音乐 App"
+  }
+}

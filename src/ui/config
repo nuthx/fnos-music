@@ -1,0 +1,19 @@
+{
+    ".url": {
+        "trim.music": {
+            "title": "${common.display_name}",
+            "desc": "${common.display_name}",
+            "icon": "images/icon_{0}.png",
+            "protocol": "http",
+            "type": "url",
+            "url": "/music",
+            "allUsers": true,
+            "control": {
+                "accessPerm": "editable",
+                "portPerm": "hidden",
+                "pathPerm": "hidden",
+                "fullUrlPerm": "hidden",
+            },
+        }
+    }
+}

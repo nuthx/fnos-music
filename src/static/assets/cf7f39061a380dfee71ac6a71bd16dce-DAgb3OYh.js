@@ -1,0 +1,1 @@
+import{L as e}from"./f4659a4e1e075ac63ff7e811ef164907-BsEvw26m.js";import{Ct as t}from"./c0bc1e08f9743b2d50d5f1607503bf4e-CSmD-E74.js";var n=e(t(),1),r=({children:e})=>e?(0,n.jsx)(`div`,{className:`shrink-0 pt-8 text-center text-sm pb-28`,style:{color:`var(--semi-color-text-3)`},children:e}):(0,n.jsx)(`div`,{className:`h-28 shrink-0`});export{r as t};

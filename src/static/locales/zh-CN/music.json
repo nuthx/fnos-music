@@ -1,0 +1,1249 @@
+{
+  "common": {
+    "actions": {
+      "cancel": {
+        "default": "取消",
+        "failed": "取消失败",
+        "success": "取消成功"
+      },
+      "collapse": "收起",
+      "default": {
+        "cancel": "取消",
+        "close": "关闭",
+        "default": "确定",
+        "doing": "处理中",
+        "done": "完成",
+        "exit": "退出流程",
+        "failed": "操作失败，请重试",
+        "gotIt": "我知道了",
+        "nextStep": "下一步",
+        "prevStep": "上一步",
+        "success": "操作成功"
+      },
+      "delete": {
+        "default": "删除",
+        "deleting": "删除中",
+        "failed": "删除失败",
+        "success": "删除成功"
+      },
+      "edit": {
+        "failed": "修改失败",
+        "success": "修改成功"
+      },
+      "favorite": {
+        "favorite": "收藏",
+        "favoriteFailed": "收藏失败",
+        "favoriteSuccess": "已添加到收藏",
+        "favorited": "已收藏",
+        "notFavorited": "未收藏",
+        "unfavorite": "取消收藏",
+        "unfavoriteFailed": "取消收藏失败",
+        "unfavoriteSuccess": "已取消收藏"
+      },
+      "operationFailed": "操作失败",
+      "play": "播放",
+      "playAll": "播放全部",
+      "refresh": {
+        "failed": "刷新失败，请重试",
+        "success": "刷新成功"
+      },
+      "remove": {
+        "failed": "移除失败",
+        "removing": "移除中",
+        "success": "移除成功"
+      },
+      "save": {
+        "default": "保存",
+        "saveFailed": "保存失败",
+        "saveSuccess": "保存成功",
+        "saving": "保存中"
+      },
+      "upload": {
+        "failed": "上传失败，请重试",
+        "imageDimensions": {
+          "exact": "必须为",
+          "maxSize": "不能超过",
+          "minSize": "不能小于"
+        },
+        "success": "上传成功",
+        "supportFormat": "支持 {extensionLabel} 格式，大小 ≤ {maxFileMbSize}MB",
+        "supportFormatAndDimensions": "支持 {extensionLabel} 格式，大小 ≤ {maxFileMbSize}MB，宽高比 {aspectRatio}",
+        "supportFormatWithoutPrefix": "{extensionLabel} ，大小 ≤ {maxFileMbSize}MB",
+        "uploadImage": "上传图片",
+        "validation": {
+          "fileExtensionNotSupported": "仅支持 {extensionLabel} 格式的文件",
+          "fileGetFailed": "获取文件失败，请重试",
+          "fileNameGetFailed": "获取文件名失败，请重试",
+          "fileRequired": "请先选择文件",
+          "fileSizeTooLarge": "文件大小不能超过 {maxFileMbSize}MB",
+          "imageDimensionsMismatch": "图片尺寸{compareLabel} {width}×{height}",
+          "imageDimensionsMismatchSwappable": "图片尺寸{compareLabel} {width}×{height} 或 {height}×{width}"
+        }
+      },
+      "watched": {
+        "markedAsUnwatched": "标记为未观看",
+        "markedAsUnwatchedFailed": "标记为未观看失败",
+        "markedAsWatched": "标记为已观看",
+        "markedAsWatchedFailed": "标记为已观看失败"
+      }
+    },
+    "emptyState": {
+      "empty": "空空如也",
+      "loadFailed": "加载失败",
+      "retry": "重试"
+    },
+    "fallback": {
+      "unknown": "未知"
+    },
+    "hints": {
+      "alreadyInAlbumPage": "当前已处于专辑详情页",
+      "alreadyInArtistPage": "当前已处于歌手详情页"
+    },
+    "identity": {
+      "admin": "管理员",
+      "banned": "封禁中",
+      "user": "用户"
+    },
+    "labels": {
+      "album": "专辑",
+      "albums": "专辑",
+      "artist": "歌手",
+      "artists": "歌手",
+      "favorites": "收藏",
+      "genre": "风格",
+      "playlist": "歌单",
+      "songs": "歌曲"
+    },
+    "list": {
+      "loadMoreAlbumsFailed": "加载更多专辑失败",
+      "loadingMore": "加载更多...",
+      "loadingMoreSongs": "正在加载更多歌曲..."
+    },
+    "menu": {
+      "addToFavoritesFailed": "添加收藏失败",
+      "addToPlaylist": "添加到歌单",
+      "addToPlaylistFailed": "加入歌单失败，请重试",
+      "addToPlaylistSuccess": "已加入{name}",
+      "addToQueue": "加入播放列表",
+      "addToQueueSuccess": "已加入播放列表",
+      "addToQueueSuccessMulti": "已将 {count} 首歌曲加入播放列表",
+      "addTrackToFavorites": "添加到收藏",
+      "addTrackToPlaylist": "添加到歌单",
+      "addTrackToQueue": "加入播放列表",
+      "addTracksToFavorites": "添加到收藏 ({count})",
+      "addTracksToFavoritesSuccess": "已将 {count} 首歌曲添加到收藏",
+      "addTracksToPlaylist": "添加到歌单 ({count})",
+      "allQueueTracksFavorited": "所选歌曲已全部在收藏中",
+      "audioEnhancement": "音效调节",
+      "batchSelect": "多选",
+      "close": "关闭",
+      "createPlaylist": "新建歌单",
+      "delete": "删除",
+      "done": "完成",
+      "downloadTrack": "下载",
+      "edit": "编辑",
+      "favorite": "收藏",
+      "favoriteTrack": "收藏",
+      "more": "更多",
+      "moreActions": "更多操作",
+      "openTrackAlbum": "查看专辑",
+      "openTrackArtist": "查看歌手",
+      "pause": "暂停",
+      "play": "播放",
+      "playAlbumFailed": "播放专辑失败",
+      "playNextTrack": "下一首播放",
+      "playTrack": "播放",
+      "playerStyleSettings": "播放器样式设置",
+      "purgeTracks": "清除失效歌曲",
+      "recoverItems": "重新加入音乐库",
+      "remove": "移除",
+      "removeTrackFromPlaylist": "从歌单移除",
+      "removeTrackFromQueue": "从播放列表移除",
+      "removeTrackFromRecent": "从最近播放中移除",
+      "removeTracksFromQueue": "从播放列表移除 ({count})",
+      "saveCurrentQueue": "保存当前播放列表",
+      "showTrackInfo": "歌曲信息",
+      "shuffle": "随机",
+      "shufflePlay": "随机播放",
+      "songs": "歌曲",
+      "sort": "排序",
+      "unfavorite": "取消收藏",
+      "unfavoriteTrack": "取消收藏",
+      "viewTrackInFolder": "在文件夹中查看"
+    },
+    "messages": {
+      "copyOriginalPathSuccess": "复制原始路径成功"
+    },
+    "meta": {
+      "itemCount": "共 {count} {unit}"
+    },
+    "selection": {
+      "exitMultiSelect": "退出多选",
+      "multiSelect": "多选"
+    },
+    "songList": {
+      "columns": {
+        "album": "专辑",
+        "duration": "时长",
+        "favorite": "收藏",
+        "format": "格式",
+        "size": "大小",
+        "title": "歌曲"
+      },
+      "selection": {
+        "allCount": "全部 {count} 首",
+        "deselectAll": "取消全选",
+        "selectAll": "全选",
+        "selectAllList": "全选当前列表",
+        "selectedCount": "已选 {count} 首"
+      },
+      "values": {
+        "wholeTrackSize": "整轨 {size}"
+      }
+    },
+    "sort": {
+      "ascending": "升序",
+      "byAlbumCount": "按专辑数",
+      "byArtist": "按歌手",
+      "byDateAdded": "按添加日期",
+      "byDateUpdated": "按更新日期",
+      "byFileModifiedDate": "按文件修改日期",
+      "byReleaseYear": "按发行年份",
+      "byTitle": "按标题",
+      "byTrackCount": "按歌曲数",
+      "byTrackNumber": "按序号",
+      "descending": "降序"
+    },
+    "status": {
+      "loading": "加载中"
+    },
+    "stream": {
+      "format": {
+        "bestCompat": "兼容性最佳",
+        "efficient": "高效编码",
+        "general": "通用格式"
+      },
+      "quality": {
+        "high": "高质量",
+        "lossless": "无损级别",
+        "standard": "标准质量",
+        "veryHigh": "极高质量"
+      }
+    },
+    "tags": {
+      "colorLabel": "颜色",
+      "createFailed": "创建标签失败",
+      "createLabel": "新建标签",
+      "createTag": "创建「{name}」",
+      "inputPlaceholder": "输入标签名称..",
+      "manageTags": "管理标签",
+      "saveFailed": "保存标签失败",
+      "searchPlaceholder": "搜索或创建标签...",
+      "songCountShort": "{count} 首",
+      "tagUpdated": "标签已更新"
+    },
+    "track": {
+      "cover": {
+        "empty": "暂无封面"
+      }
+    },
+    "validation": {
+      "confirmPassword": {
+        "empty": "请输入确认密码",
+        "label": "确认密码",
+        "notMatch": "两次输入的密码不一致",
+        "placeholder": "请再次输入密码"
+      },
+      "password": {
+        "empty": "请输入密码",
+        "label": "密码",
+        "maxLength": "不超过 {max} 位",
+        "minLength": "不少于 {min} 位",
+        "placeholder": "请输入密码"
+      },
+      "userName": {
+        "empty": "请输入用户名",
+        "exist": "用户名已存在",
+        "label": "用户名",
+        "maxLength": "不超过 {max} 个字符",
+        "placeholder": "请输入用户名"
+      }
+    }
+  },
+  "layout": {
+    "notFound": {
+      "back": "返回首页",
+      "title": "资源不存在"
+    },
+    "sidebar": {
+      "about": "关于",
+      "account": "个人设置",
+      "album": "专辑",
+      "artist": "歌手",
+      "collapse": "收起",
+      "expand": "展开",
+      "favorites": "收藏",
+      "folder": "文件夹",
+      "genre": "风格",
+      "home": "首页",
+      "library": "音乐库",
+      "libraryManagement": "音乐库管理",
+      "playlists": "歌单",
+      "profile": "个人中心",
+      "recent": "最近",
+      "search": "搜索",
+      "server": "服务器设置",
+      "settings": "设置",
+      "task": "进行中任务",
+      "usersManagement": "用户管理"
+    },
+    "taskPanel": {
+      "actions": {
+        "cancel": "取消任务",
+        "closePanel": "关闭任务面板",
+        "dismiss": "忽略",
+        "dismissLabel": "忽略任务",
+        "openPanel": "打开任务面板",
+        "reload": "重试加载",
+        "remove": "从任务列表移除",
+        "retry": "重试任务"
+      },
+      "empty": "暂无进行中任务",
+      "entry": "任务",
+      "groups": {
+        "cloudScrape": "刮削元数据",
+        "cloudScrapeCorrection": "校正元数据",
+        "default": "后台任务",
+        "download": "下载",
+        "fileScan": "扫描音乐库文件",
+        "lyricDownload": "下载歌词"
+      },
+      "messages": {
+        "cancelFailed": "取消任务失败",
+        "deleteFailed": "忽略任务失败",
+        "loadFailed": "加载任务状态失败",
+        "retryFailed": "重试任务失败",
+        "retrySuccess": "已重新触发任务"
+      },
+      "meta": {
+        "cancelled": "已取消 {count} 项",
+        "cancelling": "取消中",
+        "completed": "已完成 {success} / {total}",
+        "failed": "失败 {count} 项",
+        "folderAccessError": "文件夹访问异常",
+        "noWritePermission": "文件夹无写入权限",
+        "remaining": "剩余 {count} 项",
+        "unnamed": "未命名任务"
+      },
+      "title": "进行中任务"
+    },
+    "topBar": {
+      "back": "返回",
+      "closeSettings": "关闭设置",
+      "login": "登录",
+      "openUserMenu": "打开用户菜单"
+    },
+    "userMenu": {
+      "connectionAccount": "连接账号",
+      "connectionRoute": "连接方式",
+      "connectionRoutes": {
+        "direct": "直接连接",
+        "lan": "局域网",
+        "public": "公网",
+        "relay": "中继"
+      },
+      "connectionStatuses": {
+        "access-code-required": "需要访问码",
+        "connection-error": "连接异常",
+        "recovering": "正在切换连接"
+      },
+      "hideConnectionAccount": "隐藏连接账号",
+      "loggingOut": "退出中...",
+      "logout": "退出登录",
+      "showConnectionAccount": "显示连接账号"
+    }
+  },
+  "modals": {
+    "audioEnhancement": {
+      "applyStates": {
+        "applied": "已应用",
+        "applying": "正在应用",
+        "failed": "应用失败",
+        "unavailable": "暂不可用"
+      },
+      "applyStatus": "应用状态",
+      "bandAriaLabel": "{frequency} 频段增益",
+      "equalizer": "均衡器",
+      "reset": "重置",
+      "title": "均衡器",
+      "volumeBalance": "音量均衡"
+    },
+    "changePassword": {
+      "newPassword": "新密码",
+      "title": "修改密码"
+    },
+    "createMusicLibrary": {
+      "folder": {
+        "choose": "选择",
+        "description": "请选择保存音乐文件的文件夹。{noPickerTips}",
+        "path": "音乐文件夹",
+        "pathPlaceholder": "请选择音乐文件夹"
+      },
+      "lyric": {
+        "autoDownload": "自动下载歌词",
+        "autoDownloadDescription": "对无内置歌词或外挂歌词文件的歌曲，自动下载歌词"
+      },
+      "messages": {
+        "createFailed": "添加文件夹失败，请重试",
+        "createSuccess": "添加文件夹成功"
+      },
+      "metadata": {
+        "cloudPreferred": "优先使用线上数据，本地数据仅作为识别参考",
+        "localOnly": "仅使用本地数据",
+        "preference": "元数据刮削偏好"
+      },
+      "sections": {
+        "folder": "音乐文件夹",
+        "metadata": "元数据设置"
+      },
+      "title": "音乐文件夹设置",
+      "validation": {
+        "folderRequired": "请选择一个音乐文件夹",
+        "metadataPreferenceRequired": "请选择元数据刮削偏好"
+      }
+    },
+    "createPlaylists": {
+      "cover": {
+        "description": "上传封面，支持 {extensionLabel}，大小 <= {maxFileMbSize}MB",
+        "regenerate": "重新生成默认封面",
+        "replace": "上传封面",
+        "reset": "删除封面"
+      },
+      "editTitle": "编辑歌单",
+      "messages": {
+        "createFailed": "新建歌单失败，请重试",
+        "createSuccess": "新建歌单成功",
+        "loadDetailFailed": "歌单详情加载失败",
+        "updateFailed": "编辑歌单失败，请重试",
+        "updateSuccess": "编辑歌单成功"
+      },
+      "name": {
+        "placeholder": "请输入歌单名称",
+        "title": "歌单名称"
+      },
+      "title": "新建歌单",
+      "validation": {
+        "maxCount": "最多只能添加 {maxCount} 个歌单",
+        "nameDuplicate": "歌单名称已存在",
+        "nameMaxLength": "歌单名称不能超过 {maxLength} 个字符",
+        "nameRequired": "请输入歌单名称"
+      }
+    },
+    "cropper": {
+      "aspectRatio": {
+        "freedom": "不限制",
+        "title": "宽高比"
+      },
+      "title": "裁剪图片"
+    },
+    "deleteFolder": {
+      "description": "确定删除{name}？删除后，文件夹下的歌曲将不再展示在音乐库中。",
+      "title": "删除文件夹"
+    },
+    "deleteFolderItems": {
+      "cueDescription": "所选歌曲来自 CUE 文件。文件被删除后，该 CUE 文件关联的其他歌曲也将一并被删除。",
+      "description": "所选歌曲或文件夹将从音乐库及关联歌单中移除，之后将不再被扫描添加到音乐库中。请确认是否同时删除文件。",
+      "removeAndDelete": "移除并删除文件",
+      "removeOnly": "仅从音乐库移除",
+      "title": "删除确认"
+    },
+    "deletePlaylist": {
+      "description": "确认删除歌单{name}？此操作将无法恢复。",
+      "title": "删除歌单"
+    },
+    "deleteUser": {
+      "description": "确认删除用户{name}？此操作将无法恢复。",
+      "title": "删除用户"
+    },
+    "editNewUserPermission": {
+      "accessibleMediaLibrary": "可访问音乐文件夹",
+      "description": "用于设置其他 NAS 用户首次注册登录音乐应用时，所能访问的音乐文件夹范围。以下为默认设置，每个用户的权限可在此基础上自定义修改。",
+      "emptyMusicFolders": "暂无音乐文件夹",
+      "permissionSettings": {
+        "adminDefault": "管理员默认可访问所有音乐文件夹",
+        "all": "允许访问全部",
+        "allTips": "包括当前已有的所有、和将来新增的所有",
+        "none": "禁止访问",
+        "part": "仅允许访问部分"
+      }
+    },
+    "editUser": {
+      "editPasswordPlaceholder": "请输入密码",
+      "editUserTitle": "编辑用户",
+      "newUserTitle": "新建用户"
+    },
+    "filePicker": {
+      "authorization": {
+        "accessDenied": "无法授权，请检查访问权限后重试",
+        "authorizeFolder": "授权文件夹",
+        "authorizing": "授权中...",
+        "failed": "授权失败"
+      },
+      "directoryTitle": "选择音乐文件夹",
+      "fileTitle": "选择文件",
+      "location": {
+        "external": "外接存储",
+        "musicLocation": "音乐所在位置",
+        "remote": "远程挂载",
+        "storage": "存储空间 {storId}"
+      },
+      "noPicker": {
+        "content": "请先设置允许音乐应用访问的文件夹。",
+        "title": "设置音乐应用访问权限"
+      }
+    },
+    "forgotPassword": {
+      "content1": "如果您是 NAS 用户，请尝试 NAS 帐号登录；",
+      "content2": "请联系管理员修改密码。",
+      "ok": "确认",
+      "title": "忘记密码？"
+    },
+    "libraryAccessError": {
+      "description": "当前音乐文件夹无法访问，可能是外接硬盘断开、挂载路径变化，或文件夹已移动。",
+      "guidanceReconnect": "若路径已变化，请点击“重连文件夹”选择新位置，系统会自动关联原有歌曲。",
+      "guidanceScan": "若设备已恢复连接，可点击“扫描”；",
+      "reconnect": "重连文件夹",
+      "scan": "扫描",
+      "title": "文件夹访问异常"
+    },
+    "libraryReconnectConfirmation": {
+      "confirm": "确认重连",
+      "consequence": "继续重连后，系统会将匹配到的歌曲关联到当前文件夹；未匹配到的歌曲将从音乐库中移除。",
+      "description": "新文件夹中的歌曲与原文件夹匹配较少，可能不是原来的音乐文件夹。请确认是否继续重连。",
+      "edit": {
+        "confirm": "确认修改",
+        "consequence": "修改后，系统会将匹配到的歌曲关联到所选文件夹；未匹配到的歌曲将从音乐库中移除。",
+        "description": "所选文件夹与原文件夹匹配的歌曲较少，请确认是否继续修改。"
+      },
+      "title": "文件夹匹配度较低"
+    },
+    "loginFailure": {
+      "content1": "用户名或密码错误。",
+      "content2": "若确认输入无误，账号可能因多次密码错误已被临时封禁。请联系管理员在音乐应用的【用户管理】中操作解禁，或在 NAS【应用中心】中重启音乐应用以解除封禁。",
+      "ok": "知道了",
+      "title": "登录失败"
+    },
+    "logoutConfirm": {
+      "cancel": "取消",
+      "confirm": "退出登录",
+      "description": "退出后需要重新登录才能使用飞牛音乐",
+      "title": "确认退出登录"
+    },
+    "playerStyle": {
+      "title": "播放器样式设置"
+    },
+    "purgeTracks": {
+      "description": "检查到 {count} 首无效歌曲，确定从{target}中移除？",
+      "messages": {
+        "empty": "此列表不包含失效歌曲",
+        "failed": "清除失效歌曲失败，请重试",
+        "success": "已清除 {count} 首失效歌曲"
+      },
+      "ok": "清除",
+      "title": "清除失效歌曲"
+    },
+    "removeTrackFromPlaylist": {
+      "description": "确认要从歌单中移除所选歌曲？",
+      "ok": "移除",
+      "title": "从歌单移除"
+    },
+    "trackInfo": {
+      "actions": {
+        "createArtist": "新建歌手",
+        "createArtistPlaceholder": "输入歌手名称..",
+        "createGenre": "新建风格",
+        "createGenrePlaceholder": "输入标签名称..",
+        "searchArtist": "搜索歌手",
+        "searchGenre": "搜索风格"
+      },
+      "cover": {
+        "change": "更换封面",
+        "cropTitle": "裁切封面",
+        "empty": "暂无封面",
+        "remove": "移除封面",
+        "upload": "上传"
+      },
+      "fields": {
+        "album": "专辑",
+        "artist": "歌手",
+        "discNumber": "光盘序号",
+        "genre": "风格",
+        "title": "名称",
+        "trackNumber": "歌曲序号",
+        "year": "年份"
+      },
+      "header": "歌曲信息",
+      "info": {
+        "addedAt": "添加日期：",
+        "bitrate": "码率：",
+        "channels": "声道数：",
+        "fileLocation": "文件位置：",
+        "fileSize": "文件大小：",
+        "sampleRate": "采样率："
+      },
+      "messages": {
+        "coverResponseInvalid": "封面上传结果异常",
+        "loadFailed": "加载歌曲信息失败",
+        "readonly": "仅管理员可以修改歌曲信息",
+        "saveFailed": "保存歌曲信息失败",
+        "unavailableReadonly": "歌曲不可用，暂时无法修改信息",
+        "updateCoverFailed": "更新歌曲封面失败",
+        "validationFailed": "请先修正歌曲信息"
+      },
+      "title": "歌曲信息",
+      "validation": {
+        "artistEmpty": "歌手名称不能为空",
+        "duplicateArtist": "歌手不能重复",
+        "duplicateGenre": "风格不能重复",
+        "genreEmpty": "风格名称不能为空",
+        "maxLength": "{field}不能超过 {max} 个字符",
+        "numericOnly": "{field}只能填写数字",
+        "titleRequired": "名称不能为空",
+        "yearMax": "年份不能超过 {max}"
+      }
+    },
+    "unbanUser": {
+      "description": "确认解除该用户的封禁？",
+      "title": "解除封禁"
+    }
+  },
+  "playbackRecovery": {
+    "description": "已重新验证身份和资源，可恢复包含 {count} 首歌曲的播放列表。恢复后保持暂停。",
+    "discard": "丢弃",
+    "restore": "恢复",
+    "title": "恢复上次播放状态"
+  },
+  "player": {
+    "bar": {
+      "favorite": "收藏",
+      "moreActions": "更多操作",
+      "playlist": "播放列表",
+      "progress": "播放进度",
+      "roamMode": "漫游模式",
+      "unfavorite": "取消收藏",
+      "volume": "音量"
+    },
+    "hotkeys": {
+      "mute": {
+        "description": "切换播放器静音状态",
+        "name": "静音"
+      },
+      "playPause": {
+        "description": "切换播放器播放状态",
+        "name": "播放/暂停"
+      },
+      "seekBackward": {
+        "description": "将播放进度后退 10 秒",
+        "name": "后退 10 秒"
+      },
+      "seekForward": {
+        "description": "将播放进度前进 10 秒",
+        "name": "前进 10 秒"
+      },
+      "volumeDown": {
+        "description": "将播放器音量降低 10%",
+        "name": "音量降低 10%"
+      },
+      "volumeToast": "当前音量 {percent}%",
+      "volumeUp": {
+        "description": "将播放器音量增加 10%",
+        "name": "音量增加 10%"
+      }
+    },
+    "lyrics": {
+      "empty": "暂无歌词",
+      "plainTextAutoScrollUnsupported": "纯文本歌词不支持自动滚动"
+    },
+    "nowPlaying": {
+      "enterFullscreen": "全屏显示",
+      "exitFullscreen": "退出全屏",
+      "lyricAdvance": "歌词提前",
+      "lyricBack": "歌词已延后 {offset} 秒",
+      "lyricDelay": "歌词延后",
+      "lyricFontSize": "歌词字号",
+      "lyricFontStep": "字号档位 {step}",
+      "lyricForward": "歌词已提前 {offset} 秒",
+      "lyricReset": "歌词恢复默认",
+      "lyricSaveFailed": "保存歌词进度失败",
+      "minimize": "恢复最小化",
+      "nextTrack": "下一首",
+      "playlist": "播放列表",
+      "previousTrack": "上一首",
+      "progress": "播放进度",
+      "resetLyricFontSize": "恢复默认字号",
+      "roamMode": "漫游模式",
+      "volume": "音量"
+    },
+    "playMode": {
+      "listRepeat": "列表循环",
+      "sequential": "顺序播放",
+      "shuffle": "随机播放",
+      "singleRepeat": "单曲循环"
+    },
+    "playback": {
+      "messages": {
+        "endTranscodeSessionFailed": "结束转码会话失败",
+        "loadLyricsFailed": "加载歌词失败",
+        "loadMetadataFailed": "加载播放元数据失败",
+        "transcodeRequestFailed": "请求转码失败",
+        "updateFavoriteStatusFailed": "更新收藏状态失败",
+        "updateTranscodeHeartbeatFailed": "更新转码心跳失败"
+      }
+    },
+    "queue": {
+      "clearQueue": "清空播放列表",
+      "closeQueue": "关闭播放列表",
+      "emptyDescription": "从音乐库中添加歌曲，或导入本地音乐文件开始播放",
+      "emptyShort": "播放列表暂无内容",
+      "emptyTitle": "播放列表为空",
+      "moreActions": "更多操作",
+      "pending": "待播放",
+      "played": "已播放",
+      "removeFromQueue": "从播放列表移除",
+      "reshuffle": "重新排序",
+      "title": "播放列表"
+    },
+    "roam": {
+      "noAvailableTrack": "暂无可漫游歌曲",
+      "noPreviousTrack": "暂无上一首漫游歌曲"
+    }
+  },
+  "routes": {
+    "albums": {
+      "labels": {
+        "addToQueue": "加入播放列表",
+        "albumCount": "共 {count} 张专辑",
+        "close": "关闭",
+        "loadingSongs": "读取中",
+        "moreActions": "更多操作",
+        "play": "播放",
+        "playAlbum": "播放专辑",
+        "releasedAt": "{year} 年发行",
+        "songCount": "{count} 首歌",
+        "songs": "歌曲",
+        "sort": "排序"
+      },
+      "messages": {
+        "addToQueueFailed": "加入播放列表失败",
+        "loadAlbumDetailFailed": "加载专辑详情失败",
+        "loadAlbumFailed": "加载整张专辑失败",
+        "loadMoreTracksFailed": "加载更多专辑歌曲失败",
+        "loadTracksFailed": "加载专辑歌曲失败",
+        "loadingAlbumDetail": "加载专辑详情...",
+        "noPlayableTracks": "专辑里还没有可播放的歌曲",
+        "noQueueableTracks": "专辑里还没有可加入队列的歌曲",
+        "requestFailed": "专辑接口请求失败"
+      },
+      "sort": {
+        "byAlbumName": "按专辑名",
+        "byArtistName": "按歌手名"
+      }
+    },
+    "artists": {
+      "empty": {
+        "notFound": "歌手不存在",
+        "selectArtist": "选择一个歌手查看详情"
+      },
+      "labels": {
+        "addToQueue": "加入播放列表",
+        "play": "播放",
+        "songs": "歌曲",
+        "sort": "排序",
+        "statsWithAlbums": "{trackCount} 首歌 · {albumCount} 张专辑"
+      },
+      "messages": {
+        "createFailed": "创建歌手失败",
+        "loadAllSongsFailed": "加载全部歌曲失败",
+        "loadArtistDetailFailed": "加载歌手详情失败",
+        "loadArtistListFailed": "加载歌手列表失败",
+        "requestFailed": "歌手接口请求失败"
+      },
+      "sort": {
+        "byArtistName": "按歌手名"
+      }
+    },
+    "favorites": {
+      "labels": {
+        "albumCount": "共 {count} 张专辑",
+        "songCount": "共 {count} 首歌曲"
+      },
+      "messages": {
+        "addToQueueSuccess": "已将 {count} 首收藏歌曲加入播放列表",
+        "cannotLocateAlbum": "暂时无法定位这张专辑的详情",
+        "loadFailed": "加载收藏内容失败"
+      },
+      "sort": {
+        "byFavoriteDate": "按收藏日期"
+      }
+    },
+    "folders": {
+      "actions": {
+        "authorize": "去授权",
+        "collapseTree": "收起文件列表",
+        "expandTree": "展开文件列表",
+        "refresh": "刷新"
+      },
+      "columns": {
+        "folderOrTrack": "文件夹/歌曲"
+      },
+      "labels": {
+        "breadcrumbs": "面包屑导航",
+        "contentSummary": "文件夹/歌曲 {count} 项",
+        "folderList": "文件列表",
+        "folderLocation": "位于：{path}",
+        "selectedItems": "已选 {count} 项",
+        "selectedTracks": "已选择 {count} 首歌曲",
+        "trackCount": "{count} 首"
+      },
+      "messages": {
+        "deleteFailed": "删除失败，请重试",
+        "deleteSuccess": "已移除并删除文件",
+        "folderAccessDenied": "暂无访问音乐库文件夹权限",
+        "itemRemoved": "已从音乐库移除，请重新加入",
+        "loadContentFailed": "加载文件夹内容失败",
+        "loadRootsFailed": "加载音乐文件夹失败",
+        "queueBatchLimit": "已加入播放列表，单次最多添加 {count} 首",
+        "recoverFailed": "恢复失败，请重试",
+        "recoverStarted": "正在恢复歌曲，请稍后前往音乐库中查看",
+        "removeFailed": "移除失败，请重试",
+        "removeSuccess": "已从音乐库移除"
+      }
+    },
+    "genres": {
+      "labels": {
+        "songCount": "{count} 首歌"
+      },
+      "messages": {
+        "addToPlaylist": "添加到歌单",
+        "addToQueue": "加入播放列表",
+        "batchSelect": "多选",
+        "createFailed": "创建风格失败",
+        "done": "完成",
+        "genre": "风格",
+        "loadAllGenreSongsFailed": "加载全部风格歌曲失败",
+        "loadGenreDetailFailed": "加载风格详情失败",
+        "loadGenreListFailed": "加载风格列表失败",
+        "loadGenreSongsFailed": "加载风格歌曲失败",
+        "sort": "排序"
+      },
+      "sort": {
+        "byGenreName": "风格名"
+      }
+    },
+    "home": {
+      "actions": {
+        "refresh": "刷新首页"
+      },
+      "entries": {
+        "favorites": {
+          "description": "播放已收藏的歌曲",
+          "play": "播放我的收藏",
+          "title": "收藏"
+        },
+        "recent": {
+          "description": "继续最近听过的内容",
+          "play": "播放最近播放",
+          "title": "最近播放"
+        },
+        "recentlyAdded": {
+          "description": "播放最新入库的歌曲",
+          "play": "播放最近添加歌曲",
+          "title": "最近添加"
+        },
+        "roam": {
+          "description": "从曲库随机开始播放",
+          "play": "随机漫游",
+          "switchAnimation": "切换封面动画",
+          "title": "漫游"
+        }
+      },
+      "messages": {
+        "emptyPlaylist": "歌单暂无歌曲",
+        "loadFailed": "加载首页失败",
+        "noPlayableTracks": "暂无可播放歌曲",
+        "playPlaylistFailed": "播放歌单失败"
+      },
+      "meta": {
+        "albumTracks": "{count} 首歌曲",
+        "playlistTracks": "{count} 首歌曲"
+      },
+      "sections": {
+        "albums": {
+          "empty": "暂无最近添加数据",
+          "play": "播放专辑 {name}",
+          "title": "最近添加专辑"
+        },
+        "mediaScroll": {
+          "next": "向右滚动",
+          "previous": "向左滚动"
+        },
+        "playlists": {
+          "play": "播放歌单 {name}",
+          "title": "歌单"
+        },
+        "recentlyAdded": {
+          "playTrack": "播放歌曲 {name}",
+          "title": "最近添加歌曲"
+        },
+        "tracks": {
+          "moreActions": "更多操作"
+        }
+      },
+      "subtitle": "快速开始播放或继续浏览最近内容",
+      "title": "首页"
+    },
+    "init": {
+      "messages": {
+        "confirm": "确认",
+        "confirmPasswordLabel": "确认密码",
+        "confirmPasswordPlaceholder": "请输入密码",
+        "initializationFailed": "初始化异常，请刷新页面重试",
+        "languageRequired": "请选择首选语言",
+        "nasAccountLabel": "关联 NAS 管理员帐号",
+        "notLinked": "暂未关联管理员帐号",
+        "passwordLabel": "密码",
+        "passwordMaxLength": "不超过 {count} 位",
+        "passwordMinLength": "不少于 {count} 位",
+        "passwordNotMatch": "请再次输入密码",
+        "passwordPlaceholder": "请输入密码",
+        "processing": "处理中...",
+        "usernameLabel": "用户名",
+        "usernameMaxLength": "不超过 {count} 个字符",
+        "usernameMinLength": "不少于 {count} 个字符",
+        "usernamePlaceholder": "请输入用户名"
+      },
+      "welcome": {
+        "label1": "Hi",
+        "label2": "欢迎使用{productName}",
+        "label3": "请创建管理员账号"
+      }
+    },
+    "library": {
+      "messages": {
+        "allFiles": "所有文件",
+        "loading": "加载中...",
+        "musicLibrary": "音乐库",
+        "myMusicLibrary": "我的音乐库",
+        "reportSortFailed": "记录排序失败",
+        "requestFailed": "音乐库接口请求失败",
+        "songCount": "共 {total} 首歌",
+        "songs": "歌曲/歌手",
+        "trackCountShort": "{count} 项"
+      },
+      "sort": {
+        "bySongName": "按歌曲名"
+      }
+    },
+    "login": {
+      "messages": {
+        "forgotPassword": "忘记密码？",
+        "loggingIn": "登录中...",
+        "login": "登录",
+        "nasLogin": "使用 NAS 登录",
+        "passwordLabel": "密码",
+        "passwordLoginUnavailable": "当前环境尚未开放密码登录",
+        "passwordPlaceholder": "请输入密码",
+        "passwordRequired": "请输入密码",
+        "rememberAccount": "记住账号",
+        "usernameLabel": "用户名",
+        "usernamePasswordRequired": "请输入用户名和密码",
+        "usernamePlaceholder": "请输入用户名",
+        "usernameRequired": "请输入用户名"
+      }
+    },
+    "oauth": {
+      "messages": {
+        "authDataIncomplete": "认证成功，但返回数据不完整",
+        "flowFailed": "授权登录流程异常，请重试",
+        "initializationSessionFailed": "NAS 验证成功，但初始化会话创建失败",
+        "loggingIn": "登录中...",
+        "nasLoginMissingUser": "NAS 登录成功，但未获取到用户信息",
+        "oauthClientIdMissing": "NAS OAuth 配置缺失，请先设置客户端 ID",
+        "oauthUrlMissing": "NAS OAuth 地址缺失，无法发起 NAS 登录",
+        "serviceUnavailable": "认证服务暂时不可用"
+      }
+    },
+    "playlists": {
+      "actions": {
+        "removeTrack": "从歌单中移除"
+      },
+      "fallbackTitle": "歌单",
+      "messages": {
+        "deleteFailed": "删除歌单失败，请重试",
+        "deleteSuccess": "删除歌单成功",
+        "loadDetailFailed": "加载歌单详情失败",
+        "loadTracksFailed": "加载歌单歌曲失败",
+        "playEmpty": "歌单暂无歌曲",
+        "playFailed": "播放歌单失败，请重试",
+        "removeTrackFailed": "移除失败，请重试",
+        "removeTrackSuccess": "已从歌单移除",
+        "unavailableTrack": "歌曲文件不存在或权限不足",
+        "unavailableTrackMissing": "歌曲文件不存在",
+        "unavailableTrackPermissionDenied": "歌曲文件权限不足"
+      },
+      "sections": {
+        "songs": "歌曲"
+      },
+      "songCount": "{count} 首歌"
+    },
+    "recent": {
+      "empty": {
+        "noRecentAlbums": "还没有最近播放的专辑"
+      },
+      "labels": {
+        "albums": "专辑",
+        "playAlbum": "播放专辑",
+        "songCount": "共 {count} 首歌曲",
+        "songs": "歌曲"
+      },
+      "messages": {
+        "addToQueueSuccess": "已将 {count} 首最近播放歌曲加入播放列表",
+        "loadFailed": "加载最近播放失败",
+        "recordPlayHistoryFailed": "记录播放历史失败",
+        "removeNotSupported": "当前数据源暂不支持移除最近播放",
+        "removeRecentFailed": "移除最近播放失败",
+        "removeSuccess": "已移除 {count} 首最近播放歌曲"
+      }
+    },
+    "search": {
+      "actions": {
+        "batch": "批量操作",
+        "openPlaylist": "打开歌单：{name}"
+      },
+      "artists": {
+        "statsWithAlbums": "{trackCount} 首歌 · {albumCount} 专辑",
+        "trackCount": "{count} 首歌"
+      },
+      "empty": {
+        "description": "支持歌曲、专辑、歌手和歌单搜索",
+        "title": "输入关键词开始搜索"
+      },
+      "fallback": {
+        "artist": "未知",
+        "track": "未知歌曲"
+      },
+      "field": {
+        "clear": "清空搜索",
+        "placeholder": "搜索歌曲/歌手/专辑/歌单"
+      },
+      "heading": "搜索",
+      "history": {
+        "clear": "清空",
+        "clearAll": "清空搜索历史",
+        "title": "搜索历史"
+      },
+      "messages": {
+        "requestFailed": "搜索接口请求失败",
+        "searchFailed": "搜索失败"
+      },
+      "playlists": {
+        "trackCount": "{count} 首"
+      },
+      "suggestions": {
+        "empty": "无搜索结果",
+        "loading": "正在搜索“{query}”"
+      },
+      "tabs": {
+        "album": "专辑",
+        "artist": "歌手",
+        "playlist": "歌单",
+        "track": "歌曲"
+      }
+    },
+    "welcome": {
+      "features": {
+        "label1": "会自动整理的专属音乐库",
+        "label2": "在各种设备上随时随地畅听",
+        "label3": "和家人朋友共享好音乐"
+      },
+      "messages": {
+        "start": "开始使用",
+        "subtitle": "你的私人音乐库，随时随地畅听",
+        "title": "Hi，欢迎使用{productName}"
+      }
+    }
+  },
+  "settings": {
+    "about": {
+      "messages": {},
+      "version": {
+        "current": "当前版本"
+      }
+    },
+    "account": {
+      "messages": {
+        "changePasswordFailed": "修改密码失败，请重试",
+        "changePasswordSuccess": "密码修改成功"
+      },
+      "password": {
+        "change": "修改密码",
+        "title": "密码"
+      },
+      "preferredLanguage": "界面语言"
+    },
+    "appearance": {
+      "accent": {
+        "colors": {
+          "blue": "蓝色",
+          "green": "绿色",
+          "orange": "橙色",
+          "purple": "紫色",
+          "red": "红色",
+          "yellow": "黄色"
+        },
+        "select": "选择{color}主题色",
+        "title": "主题色"
+      },
+      "advancedAnimations": {
+        "title": "启用高级动画"
+      },
+      "audioSpectrum": {
+        "color": {
+          "background": "跟随背景",
+          "colorful": "彩色",
+          "title": "频谱颜色"
+        },
+        "style": "频谱样式",
+        "styles": {
+          "color-wave": "彩色波形",
+          "dots": "点阵",
+          "segmented": "彩色分段",
+          "wave": "常规"
+        },
+        "title": "音频频谱"
+      },
+      "liquidGlass": {
+        "title": "液态玻璃",
+        "unsupported": "当前浏览器暂不支持液态玻璃"
+      },
+      "theme": {
+        "dark": "暗色",
+        "light": "亮色",
+        "system": "跟随系统",
+        "systemPreview": "跟随系统 · 当前{theme}",
+        "title": "主题设置"
+      }
+    },
+    "library": {
+      "actions": {
+        "addFolder": "添加文件夹",
+        "deleteLibrary": "删除音乐库",
+        "editLibrary": "编辑音乐库",
+        "scanLibrary": "扫描音乐库"
+      },
+      "empty": {
+        "addFolder": "添加音乐文件夹",
+        "adminHint": "添加音乐，开启畅听~",
+        "nonAdminHint": "音乐库空空的，请联系管理员"
+      },
+      "messages": {
+        "accessError": "文件夹无法访问",
+        "accessErrorFolderMissing": "音乐库物理目录不存在",
+        "accessErrorNotAuthorized": "音乐库未在应用中心授权",
+        "accessErrorPermissionDenied": "没有访问音乐库物理目录的权限",
+        "deleteFailed": "删除文件夹失败，请重试",
+        "deleteSuccess": "删除文件夹成功",
+        "loadAuthorizedDirChildrenFailed": "加载子文件夹失败",
+        "loadAuthorizedDirsFailed": "检测授权文件夹失败",
+        "loadLibrariesFailed": "加载音乐库失败",
+        "loadLibraryDetailFailed": "加载音乐库详情失败",
+        "maxFolderCount": "最多只能添加200个文件夹",
+        "rebuildSearchIndexFailed": "重建搜索索引失败",
+        "rebuildSearchIndexSuccess": "搜索索引已重建：{trackCount} 首歌曲，{albumCount} 张专辑，{artistCount} 位歌手",
+        "reconnectCheckFailed": "检查文件夹匹配度失败，请重试",
+        "reconnectFailed": "重连失败，请重试",
+        "reconnectSuccess": "重连成功",
+        "scanAllFailed": "触发全部音乐库扫描失败",
+        "scanAllStarted": "已触发全部音乐库扫描",
+        "scanFailed": "触发音乐库扫描失败",
+        "scanStarted": "已触发音乐库扫描",
+        "updateFailed": "修改失败，请重试"
+      },
+      "status": {
+        "accessError": "访问异常，前往处理 >>",
+        "lastUpdatedAt": "最近更新：{time}",
+        "reconnecting": "文件夹重连中"
+      }
+    },
+    "server": {
+      "languages": {
+        "deDE": "Deutsch",
+        "enUS": "English",
+        "jaJP": "日本語",
+        "zhCN": "简体中文"
+      },
+      "messages": {
+        "loadFailed": "加载服务器设置失败",
+        "updateFailed": "修改服务器名称失败",
+        "updateSuccess": "修改服务器名称成功"
+      },
+      "name": "服务器名称",
+      "namePlaceholder": "请输入服务器名称",
+      "status": {
+        "loadFailed": "加载失败",
+        "loading": "加载中"
+      },
+      "validation": {
+        "nameMaxLength": "不超过 {max} 个字符",
+        "nameRequired": "服务器名称不能为空"
+      }
+    },
+    "users": {
+      "accessSummary": {
+        "all": "全部",
+        "none": "不允许",
+        "partial": "部分"
+      },
+      "actions": {
+        "delete": "删除",
+        "edit": "编辑",
+        "unban": "解除封禁"
+      },
+      "addUser": "新建用户",
+      "bannedTips": "因多次输入密码错误被临时封禁，将于 {time} 解禁",
+      "columns": {
+        "access": "可访问文件夹",
+        "actions": "操作",
+        "lastAccessedAt": "最后访问",
+        "nasAccount": "关联 NAS 账号",
+        "status": "状态",
+        "username": "用户名"
+      },
+      "defaultAccess": "新用户默认权限设置",
+      "empty": "暂无用户",
+      "messages": {
+        "createFailed": "添加用户失败",
+        "createSuccess": "添加用户成功",
+        "deleteFailed": "删除用户失败，请重试",
+        "deleteSuccess": "删除用户成功",
+        "loadAccessFailed": "加载用户权限设置失败",
+        "loadDefaultAccessFailed": "加载默认权限失败",
+        "loadUsersFailed": "加载用户列表失败",
+        "loginFailed": "用户名或密码错误，请重试",
+        "unbanFailed": "解除封禁失败，请重新操作",
+        "unbanSuccess": "解除封禁成功",
+        "updateFailed": "修改用户失败，请重试"
+      },
+      "noLoginRecord": "无访问记录",
+      "noPermission": "当前账号无权管理用户",
+      "title": "用户管理"
+    }
+  },
+  "ui": {
+    "select": {
+      "createGuide": "创建",
+      "customGroupLabel": "自定义",
+      "defaultGroupLabel": "已有选项"
+    }
+  }
+}

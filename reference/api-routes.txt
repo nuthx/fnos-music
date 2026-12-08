@@ -1,0 +1,151 @@
+# trim-music HTTP 路由（前缀 /music/api/v1/）
+#
+# 注意：路由真实前缀是 /music/api/v1/（InitRoute 里先注册了 /music 和 /static 两个前缀），
+# nginx 的 location /music 原样转发，所以容器内直接请求 /api/v1/... 是不通的。
+
+## 初始化 / 系统
+GET     /initialization/state
+POST    /initialization/prepare
+POST    /initialization/confirm
+GET     /sys/config
+GET     /sys/info
+GET,POST /settings/server
+GET,POST /settings/user
+POST    /event/report
+POST    /search/index/rebuild
+
+## 用户
+POST    /user/password-login
+POST    /user/auth-login
+POST    /user/temp-token
+GET     /user/me
+GET     /user/exists
+POST    /user/create
+POST    /user/edit
+POST    /user/delete
+GET     /user/list
+POST    /user/logout
+POST    /user/passwd-change
+POST    /user/unbanned
+
+## 音乐库
+GET     /shared-library/list
+POST    /shared-library/create
+GET     /shared-library/detail
+POST    /shared-library/edit
+POST    /shared-library/delete
+POST    /shared-library/scan
+POST    /shared-library/scan-all
+POST    /shared-library/reconnect
+POST    /shared-library/reconnect/check
+GET     /app-center/authed-dir/list
+POST    /app-center/authed-dir/sub/create
+GET     /app-center/authed-dir/sub/list
+
+## 任务（扫描/刮削的后台任务）
+GET     /task/list
+POST    /task/cancel
+POST    /task/delete
+POST    /task/retry
+
+## 目录视图
+GET     /folder-view/list
+POST    /folder-view/playable-tracks
+POST    /folder-view/add-to-playlist
+POST    /folder-view/delete
+POST    /folder-view/recover
+
+## 曲目 / 播放
+GET     /track/list
+GET     /track/stream
+GET     /track/hls/:guid/:filename   # 实际文件名：preset.m3u8 / init.mp4 / *.m4s
+GET,POST /track/metadata
+GET     /track/audio-info
+GET     /track/album-detail/list
+GET     /track/artist-detail/list
+GET     /track/genre-detail/list
+GET     /track/playlist-detail/list
+GET     /track/roam-start
+GET     /track/roam-next
+GET     /track/roam-previous
+POST    /track/transcode
+POST    /track/transcode/heartbeat
+POST    /track/transcode/quit
+
+## 专辑 / 艺人 / 流派
+GET     /album/list
+GET     /album/detail
+GET     /album/artist-detail/list
+GET     /artist/list
+GET     /artist/list-all
+POST    /artist/create
+GET     /artist/detail
+GET     /genre/list
+POST    /genre/create
+GET     /genre/detail
+
+## 歌词
+GET     /lyric/list
+
+## 搜索（本地曲库）
+GET     /search/track
+GET     /search/album
+GET     /search/artist
+GET     /search/playlist
+GET     /search/suggest
+
+## 歌单 / 收藏 / 播放历史
+GET     /playlist/list
+POST    /playlist/create
+POST    /playlist/edit
+POST    /playlist/delete
+GET     /playlist/detail
+GET     /playlist/batch-detail
+POST    /playlist/add-track
+POST    /playlist/remove-track
+POST    /playlist/purge-track
+GET     /playlist/purge-track-count
+GET     /favorite-track/list
+POST    /favorite-track/create
+POST    /favorite-track/delete
+POST    /favorite-track/purge-track
+GET     /favorite-track/purge-track-count
+GET     /play-history/list
+POST    /play-history/delete
+
+## 下载
+GET     /download/track
+GET     /download/track/detail
+POST    /download/track/transcode/prepare
+GET     /download/track/transcode/status
+GET     /download/track/transcode/file
+POST    /download/track/transcode/delete
+
+## 静态资源
+GET     /static/cover
+POST    /static/cover/track
+POST    /static/cover/playlist
+
+## ---------------------------------------------------------------------------
+## 以下不是本 app 的本地路由
+##
+## 1) 飞牛官方云刮削接口（cloud-scraper，默认走云端时由 app 主动请求）
+##    POST https://musicsvc.fnnas.com/api/v1/search/tracks/best
+##    POST https://musicsvc.fnnas.com/api/v1/search/lyrics/best
+##         https://musicsvc.fnnas.com/api/v1/detail/album/
+##         https://musicsvc.fnnas.com/api/v1/detail/artist/
+##         https://musicsvc.fnnas.com/api/v1/detail/lyrics/
+##    GET  https://cnf.fnnas.com/api/v1/vals?type=cloud_scrape
+##
+## 2) mediasrv（独立进程，容器内走 unix socket / TCP 9528）
+##    POST /api/v1/media        # RPC 入口，req 字段区分 media.version / media.getMusicPlayLink …
+##
+## 3) 二进制里有字符串、但当前构建没注册（prod 配置 enable-dev-apis=false；
+##    大概率是开发构建的路由，线上不可达）
+##    /fn/status
+##    /rejudge/album
+##    /search/artists
+##    /track/detail
+##    /track/lyrics
+##    /track/search
+##    另有 DevController（Dev.Ping / ListInitSessions / ListRoamQueues），同样未注册。

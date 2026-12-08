@@ -1,0 +1,1 @@
+import{Za as e}from"./5e884898da28047151d0e56f8dc62927-BwvE3acT.js";var t=()=>e.isFnApp||e.touch&&!e.windows?!0:e.safari?e.versionMajor<15:e.mobile||e.ipad,n=t(),r=n;export{r as n,t as r,n as t};

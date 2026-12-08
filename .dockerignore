@@ -1,0 +1,15 @@
+# 版本控制
+.git
+.gitignore
+.DS_Store
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 其他文件
+AGENTS.md
+README.md
+justfile
+reference/

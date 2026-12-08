@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "playlistCovers": {
+      "basePath": "assets/img/playlist-covers",
+      "count": 4,
+      "fileExtension": "png",
+      "startIndex": 1
+    }
+  },
+  "version": 1
+}
