@@ -16,7 +16,7 @@ start:
     docker run -d --name fnos-music \
         --platform linux/amd64 \
         -p "8080:8080" \
-        -v "${HOST_MUSIC_PATH:?请先填写 HOST_MUSIC_PATH}:/vol1/1000/music:ro" \
+        -v "${HOST_MUSIC_PATH:?请先填写 HOST_MUSIC_PATH}:/vol1/1000/music" \
         -v fnos-music-data:/data \
         --restart unless-stopped \
         fnos-music:latest

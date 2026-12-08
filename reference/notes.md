@@ -125,7 +125,7 @@ app.{appdata-path,enable-dev-apis}
 
 扫描要过 broker、opengateway、usersrv/filestor、mediasrv 四层，全部打通后 `accessStatus` 从 3 变 0，`shared-library/scan` 才会真正落库。
 
-前端文件选择器按**路径前缀**给授权目录分类，只有 `/volN…` 形式（N≥1，深度 ≥4）才算“存储空间”。选择器展开目录走 `app-center/authed-dir/sub/list`，后端直接读文件系统，不需要额外桩。`runtime/html/folder.html` 是“授权文件夹”弹窗的兜底页，正常流程用不到。目录固定由 `MUSIC_PATH` 挂载，页面只做只读提示（列出已授权目录），点“知道了”按 cancel 回传并关窗。
+前端文件选择器按**路径前缀**给授权目录分类，只有 `/volN…` 形式（N≥1，深度 ≥4）才算“存储空间”。选择器展开目录走 `app-center/authed-dir/sub/list`，后端直接读文件系统，不需要额外桩。`runtime/html/folder.html` 是“授权文件夹”弹窗的兜底页，正常流程用不到。目录固定由 `MUSIC_PATH` 挂载，页面只列出已授权目录，点“知道了”按 cancel 回传并关窗。
 
 `shared-library/scan` 返回 `code:0` 但索引不出曲目时，通常是某个桩的 `accessStatus` 没归零，不是扫描本身的问题。
 
