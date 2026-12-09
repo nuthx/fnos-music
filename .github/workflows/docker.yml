@@ -2,6 +2,11 @@ name: Build and Publish Docker Image
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "镜像版本号（如 1.1.19.0）"
+        required: true
+        type: string
   push:
     tags:
       - "v*"
@@ -18,9 +23,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Read manifest version
-        id: manifest
-        run: echo "version=$(sed -n 's/^version="\([^"]*\)"/\1/p' runtime/manifest)" >> "$GITHUB_OUTPUT"
+      - name: Resolve image version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          echo "value=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Docker metadata
         id: meta
@@ -28,7 +41,7 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository }}
           tags: |
-            type=raw,value=${{ steps.manifest.outputs.version }}
+            type=raw,value=${{ steps.version.outputs.value }}
             type=raw,value=latest
 
       - name: Setup Buildx
