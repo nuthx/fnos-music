@@ -1,3 +1,12 @@
+FROM --platform=linux/amd64 debian:bookworm-slim AS zmqversion
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY runtime/zmq_version_shim.c /tmp/zmq_version_shim.c
+RUN gcc -shared -fPIC -O2 -o /tmp/libzmq_version_shim.so /tmp/zmq_version_shim.c
+
 FROM --platform=linux/amd64 debian:bookworm-slim
 
 RUN apt-get update \
@@ -9,7 +18,10 @@ RUN apt-get update \
         python3 \
         python3-bcrypt \
         python3-pil \
+        python3-zmq \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=zmqversion /tmp/libzmq_version_shim.so /usr/local/lib/
 
 WORKDIR /app
 RUN mkdir -p /var/apps/trim.music \
@@ -24,6 +36,7 @@ COPY runtime/rpcbroker.py \
      runtime/mediasrv.py \
      runtime/accountsrv.py \
      runtime/bootstrap.py \
+     runtime/filemonitor.py \
      /app/
 COPY runtime/html/folder.html /app/html/folder.html
 COPY runtime/nginx.conf /etc/nginx/nginx.conf

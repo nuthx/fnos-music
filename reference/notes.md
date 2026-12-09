@@ -37,9 +37,9 @@
 
 `infra.trim-rpc.disabled` 在当前版本无效。图片服务里只有 `image.resize` 被用到，`scale` / `cropping` / `apply.watermark` / `filesystem.thumbnail` 都没有。
 
-`libzmq` 的问题在 `pebbe/zmq4` 的 init：运行时 `zmq_version()` 必须和编译期头文件版本 4.3.6 三个数字完全一致，否则 Subscriber socket 建不起来（`[Subscriber]Not initialized!` 后跟 `Add directory (...) watching failed, result:-2`）。二进制导入的 zmq 符号在 4.3.4 中都存在，版本不匹配只是绑定层的断言；本项目不使用 `LD_PRELOAD` 覆盖版本。
+`libzmq` 的问题在 `pebbe/zmq4` 的 init：运行时 `zmq_version()` 必须和编译期头文件版本 4.3.6 三个数字完全一致，否则 `NewSocket` 直接返回错误，Subscriber socket 建不起来（`[Subscriber]Not initialized!` 后跟 `Add directory (...) watching failed, result:-2`）。二进制导入的 zmq 符号在 4.3.4 中都存在，版本不匹配只是绑定层的断言；`4.3.6` 没有正式 release，是 master 分支的版本号，上游也没有发布计划。因此本项目不编译 4.3.6，直接用 Debian bookworm 的 4.3.4，只给 `trim-music` 进程预加载一个极小的 `zmq_version()` shim，让它向官方客户端报告 4.3.6；Python 桩不加载这个 shim。
 
-即使绕过版本校验，容器内也没有 `/run/trim_message`，也没有文件监控服务进程：`Add directory (...) watching failed, result:4`（`4` 是 `RecvCommandReply` 收不到回复的返回码，说明命令发出去了但没有服务端响应）。所以目录监听在 Docker 下不可用：新增/删除文件不会自动发现，要手动重新扫描。扫描、播放等主流程不受影响。
+缺少 `/run/trim_message` 或 file-monitor 服务时，日志是 `Add directory (...) watching failed, result:4`（`4` 是 `RecvCommandReply` 收不到回复的返回码，说明命令发出去了但没有服务端响应）。扫描、播放等主流程不受影响；目录监听由下节的 `filemonitor.py` 桩补齐。
 
 桩对没实现的请求是**静默放过**：`trimsrv.py` 统一回 `{}`（`trimAccessStat` 就属于这种），`mediasrv.py` 对未知 `req` 回 `succ` 空包并打印 `UNKNOWN_REQ`。新依赖不会报错，只会功能不生效，加桩时要自己补 `PAYLOADS` 或 handler。
 
@@ -128,6 +128,8 @@ app.{appdata-path,enable-dev-apis}
 - 管理员固定创建为 `admin` / `password`，只在库里没有 active 管理员时创建；用户名和密码都能在页面里改，环境变量不参与
 - 登录页始终显示「使用 NAS 登录」，前端按 `sys/config` 的 `nasOAuth.clientId`（二进制默认 `EDDLUH2WLY`）拼 `${nasOAuth.url || location.origin}/signin?client_id=...`；独立部署没有账号服务，会落到 nginx。`runtime/html/signin.html` 挂在 `/signin` 上做说明页，引导改用账号密码登录。
 - `TRIM_API_TOKEN` 是 app 访问 open gateway 的出站 Bearer，只在容器内 Unix socket 使用，不是入口鉴权。
+- HTTP 入口鉴权取 cookie `music-token`，也接受 `Authorization` 里的原始 token。`account.Init` 在服务启动时一次性把 `user_token` 表加载进内存缓存；运行期通过登录接口新建的 token 会同步进缓存。
+- token 有效期 30 天，存在 `user_token.expired_at`，服务端每次请求都会校验过期时间。
 
 ## 扫描与授权目录
 
@@ -136,6 +138,26 @@ app.{appdata-path,enable-dev-apis}
 前端文件选择器按**路径前缀**给授权目录分类，只有 `/volN…` 形式（N≥1，深度 ≥4）才算“存储空间”。选择器展开目录走 `app-center/authed-dir/sub/list`，后端直接读文件系统，不需要额外桩。`runtime/html/folder.html` 是“授权文件夹”弹窗的兜底页，正常流程用不到。目录固定由 `MUSIC_PATH` 挂载，页面只列出已授权目录，点“知道了”按 cancel 回传并关窗。
 
 `shared-library/scan` 返回 `code:0` 但索引不出曲目时，通常是某个桩的 `accessStatus` 没归零，不是扫描本身的问题。
+
+全库扫描走 `scanner.scanSharedLibrary`，会对比库内记录并调用 `MarkPhysicalFileDeletedByID`，所以删除和改名也能靠扫描落库。
+
+### 目录监听
+
+官方 App 不自己遍历目录，也不在 App 内递归注册子目录；它只对每个音乐库根目录调用 `file-monitor-client-go.WatchDirectory(root, 0x400007c8)`，由飞牛系统的 file-monitor 服务负责递归监听和事件上报。`OnDirCreated` 只打日志，不会在 App 侧补 watch，所以服务端必须自己处理新目录。
+
+file-monitor 走 ZMQ IPC：
+
+- `/run/trim_message/trim.service.file.monitor.cmd`：客户端 REQ，服务端 bind REP。
+- `/run/trim_message/trim.service.file.monitor.msg`：客户端 SUB，服务端 bind PUB；订阅空 topic，收发超时 2000ms。
+- 命令帧：`uint32 type | uint32 level | data`，`type=101`、`level=0`，`data` 是 FlatBuffers `Command`。
+- `Command`：field 0 int16 操作（`2` 添加监听、`5` 移除监听）、field 1 int16 0、field 2 uint32 inotify mask、field 3/4 uint32 0、field 5 string 目录路径。
+- App 注册的 mask 是 `0x400007c8`：`IN_ISDIR | IN_DELETE_SELF | IN_DELETE | IN_CREATE | IN_MOVED_TO | IN_MOVED_FROM | IN_CLOSE_WRITE`。
+- 事件是 FlatBuffers `Event`：field 4 `folders:[string]`、field 6 `files:[string]`、field 8 `records:[MaskRecord]`；`MaskRecord` 为 12 字节 struct：`folderIdx:uint16 | fileIdx:uint16 | mask:uint32 | pid:uint32`，App 用 `folders[folderIdx] + "/" + files[fileIdx]` 拼路径。
+- 客户端有 200ms 的 `MoveEventMerger`，桩先发原始 inotify 事件即可。
+
+`0x400007c8` 里的 `IN_ISDIR` 是事件标志，不是合法的 `inotify_add_watch` mask，注册 watch 前要剥掉；不剥会导致 `EINVAL`。inotify 本身不提供触发进程 pid，`MaskRecord.pid` 填 0 即可。
+
+本项目用 `runtime/filemonitor.py` 补齐 file-monitor：bind 上述 REP/PUB socket，用 inotify 递归监听目录，子目录创建或移入时补 watch，目录移出或删除时清理 watch，并发布原始 inotify mask。运行时链接 Debian bookworm 的 libzmq 4.3.4；`entrypoint.sh` 只给 `/app/trim-music` 设置 `LD_PRELOAD=/usr/local/lib/libzmq_version_shim.so`，用 `runtime/zmq_version_shim.c` 覆盖 `zmq_version()` 返回值的断言，实际 socket 和收发仍走 4.3.4。
 
 ## 封面缩略图
 

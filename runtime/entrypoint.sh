@@ -1,7 +1,8 @@
 #!/bin/sh
 set -e
 
-mkdir -p /data/db /data/log /data/meta /data/cache/transcode /var/run /run/trim_app_cgi
+mkdir -p /data/db /data/log /data/meta /data/cache/transcode /var/run /run/trim_app_cgi \
+    /run/trim_message
 cd /data
 
 # MUSIC_PATH 指向容器内的音乐目录，目录不存在就直接报错
@@ -16,7 +17,9 @@ STUB_SOCKETS="/run/trim_app_cgi/rpcbroker /run/trim_srv.socket \
 /run/trim_app_cgi/usersrv /run/trim_app_cgi/filestor /run/trim_app_cgi/sysinfo \
 /run/trim_app_cgi/imagesrv /run/trim_app_cgi/network /run/trim_app_cgi/extdev \
 /var/run/trim_open_gateway_apiscope.socket /var/run/mediasrv.socket \
-/var/run/trim.accountsrv.sock /var/run/trim-connect.sock"
+/var/run/trim.accountsrv.sock /var/run/trim-connect.sock \
+/run/trim_message/trim.service.file.monitor.cmd \
+/run/trim_message/trim.service.file.monitor.msg"
 
 # 清理上次容器异常退出或重启残留的旧 socket，避免就绪检测误判
 rm -f $STUB_SOCKETS /var/run/trim_music.socket
@@ -26,6 +29,7 @@ OPENGATEWAY_PID=""
 TRIMSRV_PID=""
 MEDIASRV_PID=""
 ACCOUNTSRV_PID=""
+FILEMONITOR_PID=""
 TRIM_PID=""
 NGINX_PID=""
 
@@ -40,7 +44,7 @@ is_alive() {
 
 shutdown() {
     trap - TERM INT
-    for pid in "$NGINX_PID" "$TRIM_PID" "$MEDIASRV_PID" "$ACCOUNTSRV_PID" "$TRIMSRV_PID" "$OPENGATEWAY_PID" "$RPCBROKER_PID"; do
+    for pid in "$NGINX_PID" "$TRIM_PID" "$FILEMONITOR_PID" "$MEDIASRV_PID" "$ACCOUNTSRV_PID" "$TRIMSRV_PID" "$OPENGATEWAY_PID" "$RPCBROKER_PID"; do
         [ -n "$pid" ] && kill -TERM "$pid" 2>/dev/null || true
     done
     # 等待主程序先落盘退出，保护 SQLite WAL 和 bleve 索引
@@ -66,6 +70,8 @@ python3 /app/mediasrv.py &
 MEDIASRV_PID=$!
 python3 /app/accountsrv.py &
 ACCOUNTSRV_PID=$!
+python3 /app/filemonitor.py &
+FILEMONITOR_PID=$!
 
 # trim-music 启动时会立刻向各服务桩发请求，等所有 socket 全部 bind 完再启动
 i=0
@@ -86,7 +92,7 @@ if [ "$ready" -ne 1 ]; then
 fi
 sleep 0.2
 
-/app/trim-music &
+LD_PRELOAD=/usr/local/lib/libzmq_version_shim.so /app/trim-music &
 TRIM_PID=$!
 
 i=0
@@ -133,7 +139,8 @@ while true; do
         "opengateway:$OPENGATEWAY_PID" \
         "trimsrv:$TRIMSRV_PID" \
         "mediasrv:$MEDIASRV_PID" \
-        "accountsrv:$ACCOUNTSRV_PID"; do
+        "accountsrv:$ACCOUNTSRV_PID" \
+        "filemonitor:$FILEMONITOR_PID"; do
         name=${item%%:*}
         pid=${item#*:}
         if ! is_alive "$pid"; then
